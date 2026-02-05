@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expense List</title>
+    <style>
+      body {
+        background-color: aliceblue;
+        font-family: sans-serif;
+      }
+      h3 {
+        font-weight: 600;
+      }
+      p {
+        font-weight: 600;
+      }
+      .container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+      }
+      .main {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        width: 400px;
+      }
+      input {
+        width: 95%;
+        padding: 10px;
+        border: 2px solid rgba(128, 128, 128, 0.183);
+        border-radius: 4px;
+      }
+      .expense {
+        display: flex;
+        flex-direction: column;
+        background-color: white;
+        padding: 20px 20px;
+        border-radius: 8px;
+        border: 1px solid rgba(128, 128, 128, 0.475);
+        gap: 20px;
+      }
+      .add {
+        padding: 14px;
+        background-color: rgba(0, 0, 255, 0.677);
+        font-weight: 600;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+      }
+      .total {
+        padding: 15px;
+        background-color: rgb(207, 233, 255);
+        border-radius: 8px;
+        text-align: center;
+        font-size: 20px;
+      }
+      .taxi {
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+      }
+      .expenses {
+        background-color: white;
+        border-radius: 8px;
+        padding: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Expense List</h1>
+      <h3>Add what you spent</h3>
+      <div class="main">
+        <div class="expense">
+          <h3>Add Expense</h3>
+          <div class="name">
+            <p>Name:</p>
+            <input type="text" class="at" />
+          </div>
+          <div class="amount">
+            <p>Amount:</p>
+            <input type="number" class="san" />
+          </div>
+          <button class="add">Add</button>
+        </div>
+        <p class="total">Total:</p>
+        <div class="expenses">
+          <h3>Expenses</h3>
+          <hr />
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const add = document.querySelector(".add");
+      const total = document.querySelector(".total");
+      const name = document.querySelector(".at");
+      const amount = document.querySelector(".san");
+      const expenses = document.querySelector(".expenses");
+
+      let counter = 0;
+
+      add.addEventListener("click", () => {
+        const expense = document.createElement("div");
+
+        expense.innerHTML = `<div class="taxi" style="color:black;">
+                    <h3 class="at">${name.value}</h3>
+                    <h3 class="result">${amount.value}T</h3>
+                    <p class="deletee" style="background-color: red; height: 20px; width: 20px; color: white; text-align: center; padding: 10px; border-radius: 50px;">X</p>
+                </div>`;
+
+        counter += Number(amount.value);
+        total.textContent = counter;
+        const curAmount = Number(amount.value);
+
+        expenses.appendChild(expense);
+        const deleted = expense.querySelector(".deletee");
+
+        deleted.addEventListener("click", () => {
+          counter -= curAmount;
+          total.textContent = `Total:${counter}`;
+          expenses.removeChild(expense);
+        });
+      });
+      expenses.appendChild(expense);
+      console.log(expense);
+    </script>
+  </body>
+</html>
